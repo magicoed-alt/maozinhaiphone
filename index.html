@@ -276,7 +276,7 @@ function peekMarkup(W,H){
   const fs=PHONE?190:400,yB=PHONE?H-104:1856,x=W/2,k=inkQ(fs);
   const w=k.l+k.r,h=k.a+k.d,x0=x-k.l,y0=yB-k.a;
   // valor: dentro da curva do "?" (espaço interno) ; naipe: dentro do ponto. Tudo em preto e pequeno
-  const vx=x0+0.415*w, vy=y0+0.428*h, vs=0.27*h;
+  const vx=x0+0.169*w, vy=y0+0.205*h, vs=0.19*h;
   const sx=x0+0.40*w, sy=y0+0.887*h, sz=0.17*h;
   return '<g id="pkG" opacity="0" style="transition:opacity .12s">'+
    '<text id="pkV" x="'+vx+'" y="'+vy+'" dy="'+(vs*0.34)+'" text-anchor="middle" font-family="\'Times New Roman\',Times,serif" font-weight="700" font-size="'+vs+'" fill="#000"></text>'+
@@ -286,7 +286,7 @@ function setPeek(on){
   const g=$('pkG');if(!g)return;
   if(on&&chosen&&PEEK){
     const r=chosen.rank,lab={1:'A',11:'J',12:'Q',13:'K'}[r]||String(r);
-    $('pkV').textContent=lab;$('pkV').setAttribute('font-size',(lab.length>1?0.8:1)*parseFloat($('pkV').getAttribute('data-s')||$('pkV').getAttribute('font-size')));$('pkV').setAttribute('data-s',$('pkV').getAttribute('data-s')||$('pkV').getAttribute('font-size'));$('pkS').setAttribute('d',SUITP[chosen.suit]);
+    $('pkV').textContent=lab;$('pkV').setAttribute('font-size',(lab.length>1?0.78:1)*parseFloat($('pkV').getAttribute('data-s')||$('pkV').getAttribute('font-size')));$('pkV').setAttribute('data-s',$('pkV').getAttribute('data-s')||$('pkV').getAttribute('font-size'));$('pkS').setAttribute('d',SUITP[chosen.suit]);
     g.setAttribute('opacity','1');
   }else{g.setAttribute('opacity','0');}
 }
