@@ -202,7 +202,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const eInCubic=k=>k*k*k, eOutCubic=k=>1-Math.pow(1-k,3), eInOut=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 const eOutBack=(k)=>{const c1=.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-let SPD=1,HOLDMS=1400,PEEK=true;
+let SPD=1,HOLDMS=1000,PEEK=true;
 function tween(from,to,dur,ease,fn){
   dur=dur/SPD;
   return new Promise(res=>{const t0=performance.now();
@@ -246,7 +246,7 @@ function layout(){
   outY=bottomStage+520;
   if(state==='rest')setY(Y_REST); else if(state==='holding')setY(Y_HOLD); else if(state==='locked')setY(Y_REST);
   $('pk').style.cssText='left:'+(vw*0.58)+'px;top:'+(vh*0.84)+'px;width:'+(vw*0.42)+'px;height:'+(vh*0.3)+'px';
-  $('hot').style.cssText=PHONE?'left:0;top:64px;width:120px;height:130px':'left:0;top:0;width:96px;height:96px';
+  $('hot').style.cssText='left:0;top:0;width:'+(vw*0.37)+'px;height:'+(vh*0.19)+'px';   // toda a área do canto superior esquerdo
 }
 const PH_REST=340,PH_HOLD=215;
 let curY=Y_REST;
@@ -461,7 +461,7 @@ function init(){
   document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(()=>{});}
   window.__mao={get state(){return state},get chosen(){return chosen},press,sendHand,returnHand,relock,openMenu,multi:()=>{multiAt=Date.now()},
-    config(c){ SPD=Math.max(.3,Math.min(3,+c.speed||1)); HOLDMS=Math.max(500,Math.min(5000,(+c.hold||1.4)*1000));
+    config(c){ SPD=Math.max(.3,Math.min(3,+c.speed||1)); HOLDMS=Math.max(500,Math.min(5000,(+c.hold||1)*1000));
       PEEK=c.peek!==false;if(!PEEK)setPeek(false); $('app').classList.toggle('noq',c.showQ===false); $('app').classList.toggle('nof',c.showFrame===false); }};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
